@@ -1,669 +1,251 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Daehan Kim · 김대한 | Research Portfolio</title>
-<meta name="description" content="김대한(Daehan Kim) — Sungkyunkwan University, AI Systems Engineering. Embedded firmware, multimodal sensing, wearable healthcare, and AI-driven semiconductor process research.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>김대한 · Dae Han Kim | 센서 시스템과 머신러닝</title>
+  <meta name="description" content="성균관대학교 AI시스템공학과 김대한의 연구와 이력. 촉각 센서 기반 물체 인식, 발성 신호 분석, 웨어러블 펌웨어, 나노메시 공정 예측을 연구합니다.">
+  <meta property="og:title" content="김대한 · Dae Han Kim">
+  <meta property="og:description" content="직접 만든 측정 시스템으로 수집한 데이터를 분석하고, 새로운 조건에서 모델을 검증합니다.">
+  <meta property="og:image" content="https://fabiocannavaro.github.io/assets/img/fig-sensing-1.jpg">
+  <link rel="canonical" href="https://fabiocannavaro.github.io/">
+  <link rel="stylesheet" href="style.css?v=26-12">
+  <script defer src="script.js?v=26-12"></script>
 </head>
-<body>
-
-<nav class="site-nav">
-  <div class="nav-inner">
-    <div class="nav-name">Daehan Kim <span class="kr">김대한</span></div>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-      <span></span><span></span><span></span>
-    </button>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#about">About</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#embedded">Embedded</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#honors">Honors</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="container hero-inner">
-    <div>
-      <div class="eyebrow">Embedded Firmware · Sensor Interface · Edge AI</div>
-      <h1>Daehan Kim <span class="kr-name">김대한</span></h1>
-      <p class="role">M.S. Student, Department of AI Systems Engineering</p>
-      <p class="affiliation">Sungkyunkwan University · Advisor: Prof. Sangmin Won (원상민 교수님)</p>
-      <p class="bio">
-        센서 데이터 수집부터 전처리·모델 개발·검증까지 수행하는 인공지능시스템공학 석사과정입니다.
-        nRF52 <strong>펌웨어·BLE·모바일 앱</strong>으로 측정 시스템을 구현하고, 의료 신호와 반도체 공정 데이터에서
-        예측 구조를 개선하며 데이터 정의와 평가 기준을 점검해 왔습니다.
-      </p>
-      <div class="hero-links">
-        <a class="pill-link" href="mailto:daehan1097@gmail.com">Email</a>
-        <a class="pill-link" href="https://github.com/FabioCannavaro" target="_blank" rel="noopener">GitHub</a>
-        <a class="pill-link" href="https://www.linkedin.com/in/dae-han-kim-254b32267/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </div>
-    <div class="hero-photo">
-      <img src="assets/img/profile.jpg" alt="Portrait of Daehan Kim">
-    </div>
+<body id="top">
+<a class="skip" href="#about">본문으로 이동</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="#top" aria-label="김대한 홈페이지 처음으로">
+      <svg width="54" height="28" viewBox="0 0 54 28" fill="none" aria-hidden="true">
+        <path d="M1 15H8Q10 15 11 11T14 15T17 15L20 4 23 24 26 1 29 27 32 7 35 20 38 12Q40 17 42 15H53" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>D. H. Kim
+    </a>
+    <nav aria-label="주요 메뉴">
+      <a href="#research">연구</a><a href="#publications">논문·특허</a><a href="#education">학력·활동</a><a href="#honors">수상·자격</a><a href="#contact">연락처</a>
+    </nav>
   </div>
 </header>
-
-<section id="about">
-  <div class="container">
-    <div class="section-head">
-      <div class="section-num">01 · Profile</div>
-      <h2>About</h2>
+<main class="wrap">
+  <section id="about">
+    <div class="bio">
+      <h1 lang="en">Dae Han Kim <span lang="ko">김대한</span></h1>
+      <p class="affiliation">성균관대학교 AI시스템공학과 석사과정 <span>유연전자소재연구실</span></p>
+      <p class="intro">학부 때 췌장암 연구로 처음 받아 본 데이터는 환자별로 유전자 55개의 발현값을 정리한 표였습니다. 분류 모델을 비교하다 보니 표에 담긴 숫자 하나가 어떻게 측정됐는지 궁금해졌습니다.</p>
+      <p class="intro">대학원에서는 측정 장치의 펌웨어부터 직접 만들고 있습니다. 손끝에 닿은 물체를 구분하고, 수술 후 환자의 목소리에서 성대마비나 흡인 위험을 파악할 단서를 찾습니다.</p>
+      <div class="links">
+        <a href="mailto:daehan1097@gmail.com">daehan1097@gmail.com</a>
+        <a href="https://github.com/FabioCannavaro">GitHub</a>
+        <a href="https://www.linkedin.com/in/dae-han-kim-254b32267/">LinkedIn</a>
+      </div>
     </div>
-    <div class="about-grid">
+    <img class="portrait" src="assets/img/profile.jpg" width="675" height="905" alt="김대한">
+  </section>
+
+  <section id="research">
+    <h2>연구 프로젝트 <i lang="en">Selected work</i></h2>
+    <article id="sensing" class="project">
+      <div class="story">
+        <p class="topic">촉각 센서 기반 물체 인식 <span><em lang="en">Science Advances</em> 공동 제1저자</span></p>
+        <h3>촉각으로 물체를 구분할 때 온도는 얼마나 도움이 될까?</h3>
+        <p>손가락에 붙인 센서는 물체를 누르기 전에도 반응합니다. 손가락을 굽히면 센서가 함께 늘어나고, 물체에 닿으면 온도까지 달라집니다. 하드웨어 팀이 세 자극을 분리해 측정하는 센서를 만들었고, 저는 각 신호가 물체 인식에 얼마나 도움이 되는지 실험했습니다.</p>
+        <p>10일간 모은 접촉 신호 2,400건으로 물체 8종을 분류했습니다. 시험에 쓸 날짜를 하루씩 바꿔 가며 평가했을 때 한 채널로는 정확도가 71.83%였습니다. 인장과 굽힘을 측정하는 두 채널을 쓰면 94.44%, <strong>온도까지 더하면 95.46%</strong>였습니다.</p>
+        <details>
+          <summary>모델 구조와 접촉 위치별 오분류</summary>
+          <p>nRF52832에서 초당 50회 신호를 읽고 BLE로 Android 앱에 전송했습니다. 세 채널에 연속 웨이블릿 변환(CWT)을 적용해 3 × 96 × 256 크기의 입력을 만들고 PyTorch로 ConvNeXt V2-Tiny를 학습했습니다. 학습에 8일, 검증에 1일, 시험에 1일을 배정해 총 10회 평가했습니다.</p>
+          <p>실시간 시연에는 Android 앱과 FastAPI 추론 서버를 연결했습니다. 접촉 위치가 바뀌어도 같은 물체로 인식하는지 알아보려고 중심에서 좌우로 10 mm씩 옮겨 시험했습니다. 지우개는 중앙에서 96%였지만 왼쪽에서 82%, 오른쪽에서 78%까지 떨어졌습니다. 손가락과 스펀지는 세 위치에서 모두 100%였습니다.</p>
+          <p>누르는 동작을 일정하게 제어하는 실험도 제안했습니다. 하드웨어 팀이 모터로 측정한 150건 중 145건을 정확하게 분류했습니다.</p>
+          <figure>
+            <a class="zoom" href="assets/img/fig-sensing-2.jpg"><img src="assets/img/fig-sensing-2.jpg" width="1100" height="719" loading="lazy" alt="센서에서 앱으로 전송한 파형을 시간·주파수 이미지로 변환하는 과정과 분류 모델 구조"></a>
+            <figcaption>무선 측정 시스템과 ConvNeXt V2 분류 모델</figcaption>
+          </figure>
+        </details>
+        <div class="links"><a href="https://doi.org/10.1126/sciadv.aek1093">논문</a><a href="https://github.com/FabioCannavaro/Piezo_Decoupling">코드</a><a href="https://doi.org/10.5281/zenodo.22972999">데이터</a></div>
+      </div>
+      <figure>
+        <a class="zoom" href="assets/img/fig-sensing-1.jpg"><img src="assets/img/fig-sensing-1.jpg" width="1461" height="655" alt="촉각 센서의 적층 구조와 온도, 인장, 굽힘에 따른 각 채널의 응답"></a>
+        <figcaption>센서의 층별 구조와 세 자극에 대한 반응</figcaption>
+      </figure>
+    </article>
+
+    <article id="wearable" class="project">
+      <div class="story">
+        <p class="topic">수술 후 발성·기침 분석 <span>삼성서울병원 공동연구</span></p>
+        <h3>무증상 흡인을 구분하기 전에 정상군부터 다시 확인했다</h3>
+        <p>발성 신호로 삼킴장애 환자의 흡인 위험을 분석하던 중, 정상군에 포함된 방문 기록 중 일부는 검사를 시행하지 않은 경우였습니다. 원자료와 대조해 해당 방문을 제외하고, 같은 환자가 여러 번 방문해도 모든 기록이 학습군과 평가군 중 한쪽에만 들어가도록 나눴습니다.</p>
+        <p>녹음마다 배경 소리가 달라서 각 녹음의 조용한 구간을 기준으로 발성 신호를 비교했습니다. 같은 모델과 평가 조건에서 <strong>무증상 흡인을 나머지 사례와 구분하는 AUROC가 0.73에서 0.88로</strong> 높아졌습니다. 독립된 환자군에서의 검증은 남아 있습니다.</p>
+        <details>
+          <summary>측정 장치와 성대마비 분류 실험</summary>
+          <p>목에 붙이는 장치의 펌웨어와 iOS 앱을 개발했습니다. 공기 중의 소리와 목의 진동을 8 kHz로 함께 기록하고, 앱에서 바꾼 게인과 샘플링 설정이 장치에 적용됐는지 BLE 로그로 확인했습니다. 병원 연구진과 측정 절차를 협의하고 IRB 연구계획서를 작성했습니다.</p>
+          <p>무증상 흡인 분석에서 성대마비 여부만 사용한 대조 모델의 AUROC는 0.58이었습니다. 흡인이 확인된 환자 안에서 무증상 사례를 가려낼 수 있을지는 추가로 확인해야 합니다.</p>
+          <p>이와 별개로 성대마비 자체를 구분하는 실험도 진행했습니다. 후두 내시경 판정을 기준으로 식도절제술 후 환자 23명의 방문 26건을 분석했습니다. 안정적인 발성 0.5초에서 음높이와 진폭의 변동 등 10개 특징을 추출해 로지스틱 회귀 모델에 넣었습니다. 환자 단위 5겹 교차검증을 10회 반복한 결과 AUROC는 0.97이었습니다. 성대마비 12건 중 10건, 마비가 없는 14건 중 14건을 맞혔습니다.</p>
+          <p>주변 소음 때문에 거칠게 들리는 소리와 숨이 새는 발성을 구분할 수 있을지도 시험했습니다. 정상 발성에 실측한 소음을 합성하고 원본과 합성본을 같은 그룹에 배정했습니다. 정상·소음 혼합·기식성 발성의 세 유형을 분류할 때 마이크에 진동 신호를 더하자 균형 정확도가 0.74에서 0.91로 올랐습니다.</p>
+        </details>
+      </div>
+      <figure>
+        <a class="zoom" href="assets/img/fig-wearable.jpg"><img src="assets/img/fig-wearable.jpg" width="1700" height="1391" loading="lazy" alt="근육 신호 측정 장치와 목 부착형 마이크·진동 센서의 내부 구조 및 착용 모습"></a>
+        <figcaption>파킨슨병 연구용 장치(왼쪽)와 삼킴장애 연구용 장치(오른쪽)</figcaption>
+      </figure>
+    </article>
+
+    <article id="embedded" class="project">
+      <div class="story">
+        <p class="topic">웨어러블 펌웨어 <span>nRF52 · Bluetooth Low Energy</span></p>
+        <h3>충격에 멈춘 장치가 충전기에 올리면 다시 켜졌다</h3>
+        <p>삼킴장애 측정 장치를 감싸는 공정에서 납땜 부위가 손상됐다고 생각했습니다. 새로 만든 장치도 가벼운 충격을 받으면 블루투스 목록에서 사라졌습니다. 그때마다 무선 충전기에 올리면 다시 켜진다는 점이 단서였습니다.</p>
+        <p>전원이 꺼지는 코드부터 거슬러 올라갔습니다. 종료 핀의 전압이 순간적으로 떨어져도 정상 종료와 같은 경로를 타고 있었습니다. 내부 풀업을 켜고 종료 신호가 300 ms 동안 유지될 때만 전원을 끄도록 바꿨습니다. <strong>장치 4대로 누름·낙하 시험을 반복해도 증상이 재발하지 않았습니다.</strong></p>
+        <details>
+          <summary>종료 로직과 무선 전송·전력 검증</summary>
+          <p>수정 전에는 P0.28 핀에 하강 에지가 한 번만 발생해도 인터럽트 처리 함수가 <code>Shipping_flag</code>를 설정했습니다. 메인 루프가 이 값을 읽고 정상적으로 System OFF에 진입했기 때문에 오류 로그만으로는 원인을 찾기 어려웠습니다. 입력 설정과 디바운스 로직을 함께 바꿔 PCB를 다시 제작하지 않고 해결했습니다.</p>
+          <p>BLE 전송 시험에서는 패킷 번호와 타임스탬프를 대조했습니다. 5분씩 3회 수집한 44,357개 샘플에서 누락은 없었고 평균 왕복 지연은 38.57 ms였습니다.</p>
+          <p>사용하지 않는 주변 장치를 끄고 이벤트 대기 중에 절전 모드로 진입하도록 수정했습니다. Nordic PPK2로 측정한 광고 상태의 전류는 5.8 mA에서 1.8 mA로 줄었습니다. 장치를 개봉하지 않고도 서명된 펌웨어를 업데이트할 수 있도록 BLE Secure DFU 부트로더도 적용했습니다.</p>
+        </details>
+      </div>
+      <figure class="logic">
+        <svg viewBox="0 0 410 212" role="img" aria-label="P0.28의 짧은 전압 하강은 무시하고 낮은 전압이 300 밀리초 유지될 때만 종료하는 동작 개념도">
+          <g stroke="#dde2df" stroke-dasharray="3 4"><path d="M32 64H386 M32 118H386 M231 45V160 M342 45V160"/></g>
+          <g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round">
+            <path d="M32 64H99V118H116V64H231V118H342"/>
+            <path d="M231 134V147M231 141H342M342 134V147" stroke-width="1.2"/>
+            <circle cx="342" cy="118" r="4" fill="currentColor"/>
+          </g>
+          <g text-anchor="middle" fill="#26332e" font-size="14">
+            <text x="108" y="34">순간적인 전압 하강</text><text x="287" y="34">종료 신호 유지</text>
+            <text x="287" y="162" font-family="monospace">300 ms</text>
+            <text x="108" y="187" fill="currentColor">동작 유지</text><text x="287" y="187" fill="currentColor">전원 종료</text>
+          </g>
+        </svg>
+        <figcaption>P0.28 입력에 적용한 디바운스 동작 개념도</figcaption>
+      </figure>
+    </article>
+
+    <article id="mesh" class="project">
+      <div class="story">
+        <p class="topic">나노메시 공정 예측 <span>SEM 이미지 분석 · 역설계</span></p>
+        <h3>하루에 시편을 하나만 만들 수 있다면, 다음 공정 조건은 어떻게 정할까?</h3>
+        <p>자외선 노광량과 크롬 식각 시간을 바꾸면 그물 모양의 금속 배선이 차지하는 면적과 선폭이 달라집니다. 하드웨어 팀이 15가지 조건에서 확보한 전자현미경 이미지 225장으로 목표 면적비와 선폭에 맞는 조건을 찾아야 했습니다.</p>
+        <p>이미지에서 그물 사이의 빈 영역을 따로 측정했습니다. 이 영역의 면적을 먼저 예측한 뒤 전체에서 빼는 방법을 시도했습니다. 공정 조건을 하나씩 제외하며 직접 예측 방식과 비교했더니 <strong>면적비의 평균절대오차가 3.35%p에서 2.89%p로</strong> 줄었습니다.</p>
+        <details>
+          <summary>이미지 측정 방법과 신규 시편 6개 검증</summary>
+          <p>ImageJ에서 SEM 이미지를 이진화해 금속 배선과 빈 영역으로 나눴습니다. 배선 면적을 중심선의 총길이로 나눠 평균 선폭을 구했습니다. 커널 릿지 회귀로 빈 영역의 면적과 선폭을 예측하고, 두 목표값에 가까워지는 노광량과 식각 시간을 탐색했습니다.</p>
+          <p>추천 조건 6개 중 5개에는 커널 릿지 회귀를, 기존 노광량 범위를 넘어선 조건 1개에는 이차 다항 릿지 회귀를 사용했습니다. 하드웨어 팀과 함께 새 시편 6개를 검증한 결과, 목표 대비 평균절대오차는 면적비 0.45%p, 선폭 39.21 nm였습니다.</p>
+          <figure>
+            <a class="zoom" href="assets/img/fig-semicon-1.jpg"><img src="assets/img/fig-semicon-1.jpg" width="1173" height="463" loading="lazy" alt="나노메시 시편 제작부터 SEM 이미지 분석, 예측 모델 학습, 역설계 검증까지의 과정"></a>
+            <figcaption>메시 이미지에서 공정 조건을 역으로 찾는 과정</figcaption>
+          </figure>
+        </details>
+      </div>
+      <figure>
+        <a class="zoom" href="assets/img/fig-semicon-2.jpg"><img src="assets/img/fig-semicon-2.jpg" width="1089" height="595" loading="lazy" alt="회귀 모델별 오차 분포와 면적비·선폭의 실측값 및 목표값 비교"></a>
+        <figcaption>모델별 오차 분포와 새로 제작한 시편 6개의 측정 결과</figcaption>
+      </figure>
+    </article>
+  </section>
+  <section id="publications">
+    <h2>논문과 특허 <i lang="en">Publications &amp; patents</i></h2>
+    <div class="group">
+      <h3>학술지 논문</h3>
       <div>
-        <p>
-          저는 성균관대학교 인공지능시스템공학 석사과정(유연전자소재연구실)으로, 센서 데이터 수집부터
-          전처리·모델 개발·검증까지 수행합니다. 컴퓨터공학을 전공하며 쌓은 소프트웨어·AI 역량을 바탕으로
-          <strong>멀티모달 센싱</strong>, <strong>의료 신호 분석</strong>, <strong>반도체 공정 결과 예측</strong>을 다루고 있습니다.
-        </p>
-        <p>
-          센서 소자와 시편은 하드웨어 팀이 제작하고, 저는 <em>nRF52 펌웨어·BLE·Android/iOS 앱</em>,
-          데이터 분석·전처리, 모델 개발·평가, 실시간 시스템 시연을 담당합니다. 레이블 점검, 환자 단위·측정일 단위
-          분리 검증처럼 데이터 정의와 평가 기준을 점검하는 일을 중요하게 생각합니다.
-        </p>
+        <article class="paper" lang="en">
+          <p class="topic">Science Advances · 12, eaek1093 (2026) <span lang="ko">공동 제1저자</span></p>
+          <h4><a href="https://doi.org/10.1126/sciadv.aek1093">Hardware-encoded modality separation for multimodal sensing and artificial perception</a></h4>
+          <details>
+            <summary lang="ko">저자 전체 보기</summary>
+            <p>Wooseok Kim<sup>†</sup>, Bosung Kim<sup>†</sup>, <strong>Dae Han Kim<sup>†</sup></strong>, Pei Liu<sup>†</sup>, Doyoung Kim, Hee Kyu Lee, Sang Uk Park, Janghoon Joo, Byeong Woon Lee, Se Gi Lee, Bogeun Kim, Jaejun Lim, Changsoon Choi, Jong-Woong Kim, Geumbee Lee, Jae-Young Yoo, Sejin Kim, Joohoon Kang, Raudel Avila<sup>*</sup>, Jong Uk Kim<sup>*</sup>, Sang Min Won<sup>*</sup></p>
+            <small>† Equal contribution &nbsp; · &nbsp; * Corresponding author</small>
+          </details>
+        </article>
+        <article class="paper" lang="en">
+          <p class="topic">ACS Applied Optical Materials · 4(1), 1–12 (2026) <span lang="ko">공동 제1저자</span></p>
+          <h4><a href="https://doi.org/10.1021/acsaom.5c00540">Materials and Systems for Closed-Loop Optical Actuation with Integrated Sensing Pathways</a></h4>
+          <details><summary lang="ko">저자 전체 보기</summary><p>Janghoon Joo, Wooseok Kim, <strong>Dae Han Kim</strong>, Geumbee Lee, Jae-Young Yoo, Sang Min Won</p></details>
+        </article>
       </div>
+    </div>
+    <div class="group">
+      <h3>특허 출원</h3>
       <div>
-        <p>
-          현재 진행 중인 연구는 크게 세 갈래입니다: 촉각 인식을 위한 <strong>멀티모달 센싱 플랫폼</strong>,
-          파킨슨병·삼킴장애 모니터링을 위한 <strong>웨어러블 디지털 헬스케어 시스템</strong>, 그리고
-          반도체 공정조건을 예측·역설계하는 <strong>AI 기반 공정 최적화 프레임워크</strong>입니다.
-        </p>
-        <div class="interest-tags">
-          <span class="tag">Multimodal Sensing</span>
-          <span class="tag">Flexible &amp; Wearable Sensors</span>
-          <span class="tag">Embedded Systems (nRF / BLE)</span>
-          <span class="tag">Secure BLE DFU</span>
-          <span class="tag">Low-power Firmware</span>
-          <span class="tag">Signal Processing</span>
-          <span class="tag">Machine Learning</span>
-          <span class="tag">Digital Healthcare</span>
-          <span class="tag">Semiconductor Process AI</span>
-        </div>
+        <div class="entry"><h4>의수 및 로봇용 온도 감지 보상 하드웨어와 알고리즘</h4><p>국내 출원 · 2025.10.31</p></div>
+        <div class="entry"><h4>의수 및 소프트 로봇용 굽힘, 압력, 온도, 인장 분리 박막 반도체 센서</h4><p>국내 출원 · 2025.06.02 &nbsp; / &nbsp; 국제 출원(PCT) · 2025.12.18</p></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="education">
-  <div class="container">
-    <div class="section-head">
-      <div class="section-num">Education</div>
-      <h2>Academic Background</h2>
-    </div>
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="years">2024.09 — 2027.02 (expected)</div>
-        <h3>Sungkyunkwan University</h3>
-        <div class="degree">M.S. in Department of AI Systems Engineering</div>
-      </div>
-      <div class="timeline-item">
-        <div class="years">2022.03 — 2024.02</div>
-        <h3>Dongguk University</h3>
-        <div class="degree">B.S. in Department of Computer Science · Graduated</div>
-      </div>
-      <div class="timeline-item">
-        <div class="years">2017.02 — 2022.02</div>
-        <h3>Hoseo University</h3>
-        <div class="degree">Department of Computer Science · Left without degree (중퇴)</div>
+  <section id="education">
+    <h2>학력과 활동 <i lang="en">Background</i></h2>
+    <div class="group">
+      <h3>학력</h3>
+      <div>
+        <div class="entry"><h4>성균관대학교 AI시스템공학과 석사과정</h4><time>2024.09 – 2027.02 졸업 예정</time>
+          <p>유연전자소재연구실 · 지도교수 원상민</p>
+          <p>학위논문 「머신러닝을 이용한 물리적·생리적 측정 데이터 기반 추론」</p>
+        </div>
+        <div class="entry"><h4>동국대학교 컴퓨터공학과 공학사</h4><time>2022.03 – 2024.02</time><p>편입 후 졸업</p></div>
+        <div class="entry"><h4>호서대학교 컴퓨터공학과</h4><time>2017.02 – 2022.02</time><p>중퇴</p></div>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="embedded" class="alt">
-  <div class="container">
-    <div class="section-head">
-      <div class="section-num">Embedded Systems</div>
-      <h2>Embedded Firmware &amp; Sensor Interface</h2>
-      <p class="sub">nRF52832 기반 센서 구동 · 무선 전송 · 디버깅을 직접 개발하고, 센서에서 모바일 앱과 AI 분석까지 전 구간을 연결했습니다.</p>
+    <div class="group">
+      <h3>공동연구</h3>
+      <div>
+        <div class="entry"><h4>파킨슨병 환자의 근육 신호와 움직임 측정</h4><p>근전도(EMG), 근기계도(MMG), 6축 IMU를 함께 기록하는 장치의 PCB를 수정하고 무선 수집 펌웨어와 앱을 개발했습니다. 병원 연구진과 측정 절차를 조율하고 수집한 신호를 분석했습니다.</p></div>
+        <div class="entry"><h4>유전자 발현 데이터 기반 췌장암 조기 진단 연구</h4><p>동국대학교 학부연구생으로 병원과 협업했습니다. 환자별 유전자 55개의 발현값을 입력으로 여러 분류 모델을 학습하고 성능을 비교했습니다.</p></div>
+      </div>
     </div>
-
-    <!-- System overview -->
-    <div class="embed-block">
-      <h3 class="embed-title">System Overview</h3>
-      <div class="flow">
-        <div class="flow-node">
-          <div class="flow-head">Sensors</div>
-          <ul class="flow-list">
-            <li><strong>IMU (LSM6DSL)</strong><span>SPI</span></li>
-            <li><strong>Microphone (SPH)</strong><span>PDM</span></li>
-            <li><strong>Vibration sensor (V2S)</strong><span>PDM</span></li>
-            <li><strong>Si-NM strain/temp sensor</strong><span>VGA · ADC</span></li>
-            <li><strong>Shutdown signal (P0.28)</strong><span>GPIO IRQ</span></li>
-          </ul>
-        </div>
-        <div class="flow-arrow" aria-hidden="true"></div>
-        <div class="flow-node flow-main">
-          <div class="flow-head">nRF52832 <small>nRF5 SDK · C</small></div>
-          <ul class="flow-bullets">
-            <li>센서 초기화 순서 · 설정 레지스터</li>
-            <li>Timer / PPI 기반 샘플링</li>
-            <li>GPIO 인터럽트 · 디바운스</li>
-            <li>Sleep / System OFF 저전력 제어</li>
-            <li>Secure BLE DFU Bootloader</li>
-            <li>BLE 패킷 전송 (Packet ID + timestamp)</li>
-            <li>Debug: J-Link breakpoint · RTT log · 유선 연결 error code 추적</li>
-          </ul>
-        </div>
-        <div class="flow-arrow flow-arrow-label" aria-hidden="true"><span>BLE</span></div>
-        <div class="flow-node">
-          <div class="flow-head">Mobile App</div>
-          <p class="flow-text">Android · iOS<br>수집 · 실시간 표시</p>
-          <div class="flow-head flow-head-sub">AI 분석</div>
-          <p class="flow-text">분류 · 특징 추출</p>
-        </div>
+    <div class="group">
+      <h3>학술 활동</h3>
+      <div>
+        <div class="entry"><h4>GCIM</h4><time datetime="2026-06-02">2026.06.02</time><p lang="en">Real-time Wearable Object Recognition via Decoupled Multi-modal Sensing and Deep Learning</p></div>
+        <div class="entry"><h4>ICAE</h4><time datetime="2025-11-26">2025.11.26</time></div>
+        <div class="entry"><h4>한국센서학회</h4><time datetime="2025-10-22">2025.10.22</time></div>
+        <div class="entry"><h4>GCIM</h4><time datetime="2025-06-16">2025.06.16</time><p>파킨슨병 모니터링을 위한 웨어러블 측정 시스템</p></div>
       </div>
-
-      <div class="stat-row embed-stats">
-        <div class="stat-box">
-          <div class="num">0 / 44,357</div>
-          <div class="label">BLE 3회 전송 시험 총 44,357 샘플 중 누락 (Packet ID + timestamp 추적)</div>
-        </div>
-        <div class="stat-box">
-          <div class="num">≈ 39 ms</div>
-          <div class="label">BLE 왕복 지연 평균</div>
-        </div>
-        <div class="stat-box">
-          <div class="num">5.8 → 1.8 mA</div>
-          <div class="label">advertising 전류 (약 69% 감소)</div>
-        </div>
-      </div>
-      <p class="status-note">펌웨어 경험 없이 시작해 보드 예제·데이터시트로 학습하며, 센서 구동부터 앱·AI까지 전 구간을 직접 연결했습니다.</p>
-
-      <dl class="skills-grid">
-        <div><dt>Language</dt><dd>Python (모델 개발·평가), C (펌웨어), MATLAB (신호 시각화·분석)</dd></div>
-        <div><dt>MCU / SDK</dt><dd>nRF52832, nRF5 SDK, SEGGER Embedded Studio</dd></div>
-        <div><dt>Interface</dt><dd>SPI, PDM, GPIO interrupt, UART, BLE</dd></div>
-        <div><dt>Debug</dt><dd>J-Link breakpoint, RTT log, Nordic PPK2 (전류 측정), 반환값·error code 기반 단계별 추적</dd></div>
-        <div><dt>Boot / Update</dt><dd>Secure BLE DFU (서명 패키지만 허용)</dd></div>
-        <div><dt>Hardware</dt><dd>데이터시트 기반 초기화·단위 변환, 파킨슨 측정 시스템 PCB 수정</dd></div>
-        <div><dt>App / AI</dt><dd>Android·iOS 앱, PyTorch, 시계열 신호처리, CWT + ConvNeXt, FastAPI 추론 서버, LoRA</dd></div>
+    </div>
+    <div class="group" id="skills">
+      <h3>기술 경험</h3>
+      <dl>
+        <dt>프로그래밍</dt><dd>Python, C, C++, MATLAB</dd>
+        <dt>분석·모델링</dt><dd>PyTorch, ConvNeXt V2, YOLO, 신호 처리, 시계열 분석, ImageJ</dd>
+        <dt>임베디드</dt><dd>nRF52832, nRF52840, nRF5 SDK, BLE, Secure DFU, SAADC, PPI, SPI, I²C, PDM, UART</dd>
+        <dt>앱·서버</dt><dd>Android, iOS, FastAPI, Linux, Git</dd>
+        <dt>설계·계측</dt><dd>Fusion PCB, J-Link, RTT, Nordic PPK2, 오실로스코프, 멀티미터</dd>
       </dl>
     </div>
+  </section>
 
-    <!-- Troubleshooting -->
-    <div class="embed-block">
-      <h3 class="embed-title">Firmware Troubleshooting</h3>
-      <p class="embed-sub">인캡 후 셧다운 오동작 — GPIO 인터럽트 경로 추적으로 PCB 재설계 없이 해결</p>
-      <div class="step-grid step-grid-5">
-        <div class="step-card">
-          <div class="step-no">① 증상</div>
-          <ul>
-            <li>삼킴장애 측정용 웨어러블을 몰딩(인캡)한 뒤 충격·시간 경과 시 동작 정지</li>
-            <li>BLE 탐색 불가</li>
-            <li>무선충전 코일 위에 올리면 재동작</li>
-          </ul>
-        </div>
-        <div class="step-card">
-          <div class="step-no">② 1차 가설 → 실패</div>
-          <ul>
-            <li>몰딩 중 납땜부 손상 의심</li>
-            <li>디바이스 재제작 + 펌웨어 일부 수정</li>
-            <li>→ 증상 동일</li>
-          </ul>
-        </div>
-        <div class="step-card">
-          <div class="step-no">③ 단서 · 접근</div>
-          <ul>
-            <li>"충전하면 다시 살아난다" → 고장이 아니라 저전력 진입 가능성</li>
-            <li>슬립 진입 경로와 웨이크업 소스를 추적</li>
-          </ul>
-        </div>
-        <div class="step-card">
-          <div class="step-no">④ 원인</div>
-          <ul>
-            <li>셧다운 신호용 P0.28 GPIO가 풀업 없이 falling-edge 인터럽트</li>
-            <li>ISR에서 Shipping_flag set → main loop에서 System OFF</li>
-            <li>정상 종료 경로라 반환값 성공 · 로그 미기록 가능</li>
-          </ul>
-        </div>
-        <div class="step-card">
-          <div class="step-no">⑤ 해결 · 검증</div>
-          <ul>
-            <li>내부 풀업 설정 + 일정 시간 유지 시에만 셧다운하는 디바운스</li>
-            <li>누름·낙하 시험에서 재발 없음</li>
-            <li>추가 제작 3대에서 동일 확인</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="compare">
-        <div class="compare-box">
-          <div class="compare-label">Before</div>
-          <code>P0.28: input, no pull → falling edge IRQ → Shipping_flag = true</code>
-          <code>main loop: Shipping_flag 확인 → System OFF 진입 (BLE 정지)</code>
-        </div>
-        <div class="compare-box compare-after">
-          <div class="compare-label">After</div>
-          <code>P0.28: internal pull-up 설정</code>
-          <code>신호가 일정 시간 유지될 때만 셧다운 (debounce)</code>
-          <code>→ 두 조치를 함께 적용해 오동작 재발 없음</code>
-        </div>
-      </div>
-
-      <div class="research-block" style="margin-top:20px;">
-        <h4>Outcome</h4>
-        <ul>
-          <li>펌웨어 수정만으로 문제를 해결해 PCB 재설계를 피함</li>
-          <li>함수 반환값·로그만으로 보이지 않는 문제를 입력 신호 → 인터럽트 → 메인 루프 → 전원 상태까지 실행 흐름으로 추적</li>
-          <li>증상을 세분화해 원인이 하드웨어·펌웨어 중 어디에 영향을 주는지 확인하는 디버깅 습관</li>
-        </ul>
+  <section id="honors">
+    <h2>수상과 자격 <i lang="en">Honors &amp; credentials</i></h2>
+    <div class="group">
+      <h3>수상·장학</h3>
+      <div>
+        <div class="entry"><h4 lang="en">Shim San Foundation Scholarship</h4><time datetime="2026">2026</time></div>
+        <div class="entry"><h4>DACON 이커머스 고객 세분화 분석 아이디어 경진대회 4위</h4><time datetime="2024-04-04">2024.04.04</time><p>K-means로 고객을 세분화하고 Gradient Boosting으로 구매 주기를 예측했습니다.</p></div>
+        <div class="entry"><h4>SK텔레콤 × 동국대학교 산학협력 캡스톤디자인 교과우수상</h4><time datetime="2023-12-14">2023.12.14</time><p>한국어 블로그 작성 지원 서비스에서 글에 맞는 제목과 태그를 추천하도록 Llama 2를 LoRA로 미세조정했습니다.</p></div>
+        <div class="entry"><h4>한국정보기술학회 학부생 논문경진대회 우수논문상</h4><time datetime="2023-11-24">2023.11.24</time><p>직접 촬영한 수어 영상과 공개 데이터로 YOLO를 학습해 수어를 실시간으로 인식하고 한국어와 영어로 표시했습니다.</p></div>
       </div>
     </div>
-
-    <!-- Secure DFU -->
-    <div class="embed-block">
-      <h3 class="embed-title">Secure BLE DFU Bootloader &amp; Low-power Firmware</h3>
-      <p class="embed-sub">서명된 펌웨어만 받는 무선 업데이트와 전력 상태 제어</p>
-
-      <div class="pipeline-label">Boot flow</div>
-      <div class="pipeline">
-        <div class="pipe-step"><strong>MBR</strong><span>전원 인가 후 첫 실행</span></div>
-        <div class="pipe-arrow" aria-hidden="true"></div>
-        <div class="pipe-step"><strong>Bootloader</strong><span>MBR·부트로더 영역 flash protect, DFU 모드 여부 · 유효한 앱 확인</span></div>
-        <div class="pipe-arrow" aria-hidden="true"></div>
-        <div class="pipe-step"><strong>Application</strong><span>센서 구동 · BLE 전송</span></div>
-      </div>
-
-      <div class="pipeline-label">Update pipeline</div>
-      <div class="pipeline">
-        <div class="pipe-step"><strong>Firmware 빌드</strong><span>.hex</span></div>
-        <div class="pipe-arrow" aria-hidden="true"></div>
-        <div class="pipe-step"><strong>DFU 패키지 생성</strong><span>.zip · 개인키 서명</span></div>
-        <div class="pipe-arrow" aria-hidden="true"></div>
-        <div class="pipe-step"><strong>BLE 무선 전송</strong><span>&nbsp;</span></div>
-        <div class="pipe-arrow" aria-hidden="true"></div>
-        <div class="pipe-step"><strong>서명 검증</strong><span>부트로더 공개키로 검증</span></div>
-      </div>
-
-      <div class="two-col-blocks">
-        <div class="research-block">
-          <h4>Secure DFU 적용</h4>
-          <ul>
-            <li>nRF5 SDK의 BLE Secure DFU 부트로더 적용</li>
-            <li>서명 키로 패키지를 만들고, 서명이 없거나 검증에 실패한 펌웨어는 받지 않도록 구성</li>
-            <li>몰딩된 측정 장치를 분해하지 않고 무선으로 펌웨어 업데이트</li>
-          </ul>
-        </div>
-        <div class="research-block">
-          <h4>Low-power firmware</h4>
-          <ul>
-            <li>인터럽트 기반 처리, 미사용 주변장치 비활성화, 유휴 구간 sleep</li>
-            <li>advertising 상태 전류 5.8 mA → 1.8 mA (약 69% 감소)</li>
-            <li>System OFF 진입 조건과 웨이크업 소스(무선충전) 경로를 직접 추적·수정</li>
-          </ul>
-        </div>
-      </div>
+    <div class="group" id="credentials">
+      <h3>어학·자격·면허</h3>
+      <dl>
+        <dt>언어</dt><dd>한국어(모국어), 영어 OPIc IH (Intermediate High)</dd>
+        <dt>자격증</dt><dd>SQL 개발자(SQLD)</dd>
+        <dt>운전면허</dt><dd>자동차운전면허 1종 보통</dd>
+      </dl>
     </div>
-  </div>
-</section>
-
-<section id="research">
-  <div class="container">
-    <div class="section-head">
-      <div class="section-num">Research</div>
-      <h2>Research Projects</h2>
-      <p class="sub">센서 하드웨어, 임베디드 시스템, AI 모델링을 아우르는 세 가지 핵심 연구입니다.</p>
+  </section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <h2>연락처 <i lang="en">Contact</i></h2>
+    <a class="email" href="mailto:daehan1097@gmail.com">daehan1097@gmail.com</a>
+    <div class="links">
+      <a href="https://github.com/FabioCannavaro">GitHub</a><a href="https://www.linkedin.com/in/dae-han-kim-254b32267/">LinkedIn</a>
+      <a href="#top">맨 위로 ↑</a>
     </div>
-
-    <!-- Research 1 -->
-    <div class="research-item stacked">
-      <div class="fig-col">
-        <img src="assets/img/fig-sensing-1.jpg" alt="Intelligent multimodal sensing platform: hardware-level decoupling of strain, bending, and temperature signals">
-        <p class="fig-caption">Hardware-level decoupling of tensile strain, bending, and temperature via piezoresistive Si-NM sensors, followed by AI-based classification.</p>
-      </div>
-      <div class="text-col">
-        <span class="research-tag">Sensor Hardware · Embedded AI</span>
-        <h3>Intelligent Multimodal Sensing Platform</h3>
-        <p class="research-sub">Hardware-level Decoupling, Wireless System, and AI-based Recognition</p>
-
-        <div class="research-block">
-          <h4>Research Objective</h4>
-          <ul>
-            <li>복합 자극에서 발생하는 센서 신호 간섭 문제 해결</li>
-            <li>Hardware-level decoupling과 AI를 결합한 지능형 멀티모달 센싱 플랫폼 개발</li>
-          </ul>
-        </div>
-
-        <div class="research-block">
-          <h4>Research Approach</h4>
-          <ul>
-            <li>센서 구조 및 반도체 특성을 활용한 hardware-level signal decoupling</li>
-            <li>2 Strain + 1 Temperature channel 기반 멀티모달 데이터 획득</li>
-            <li>신호 전처리 및 AI 기반 물체 인식·상태 분석</li>
-          </ul>
-        </div>
-
-        <div class="research-block">
-          <h4>My Contribution</h4>
-          <ul>
-            <li>nRF52832 펌웨어, BLE, Android 앱, Python/FastAPI 추론 서버를 연결해 측정부터 모바일 분류 결과 표시까지 구현</li>
-            <li>센서 데이터 전처리, PyTorch 기반 물체 분류 모델 학습·평가</li>
-            <li>미사용 주변장치 비활성화·슬립 적용으로 advertising 상태 전류 5.8 → 1.8 mA 감소</li>
-            <li>센서 소자 제작은 하드웨어 팀이 담당하고, 저는 측정 시스템과 데이터·모델 부분을 담당</li>
-          </ul>
-        </div>
-
-        <div class="research-block">
-          <h4>Key Results</h4>
-          <ul>
-            <li>3개 장치에서 10일간 수집한 2,400개 데이터로 학습하고, 측정일을 분리한 교차검증에서 8개 물체 분류 정확도 95%대 확보</li>
-            <li>접촉 위치 변경 및 모터 구동 실험을 제안하고 하드웨어 팀의 추가 측정 데이터로 평가, 모터 구동 실험에서 150개 중 145개 분류 성공 (96.67%)</li>
-            <li>Hardware-level decoupling을 통한 멀티모달 신호 분리 및 AI 인식 성능 검증</li>
-          </ul>
-        </div>
-
-        <div class="stat-row">
-          <div class="stat-box">
-            <div class="num">72% → 95.7%</div>
-            <div class="label">단일 채널 72% → 3채널 95.7% · 8개 물체 분류 (측정일 분리 교차검증)</div>
-          </div>
-          <div class="stat-box">
-            <div class="num">145 / 150</div>
-            <div class="label">모터 구동 실험 분류 성공 (96.67%)</div>
-          </div>
-          <div class="stat-box">
-            <div class="num">2</div>
-            <div class="label">국내·해외 특허 출원</div>
-          </div>
-        </div>
-        <p class="status-note">Science Advances in press (2026)</p>
-      </div>
-    </div>
-
-    <!-- Research 1 supporting figure -->
-    <div class="research-item">
-      <div class="fig-col">
-        <img src="assets/img/fig-sensing-2.jpg" alt="Wireless sensing system architecture and multimodal deep learning classification pipeline">
-        <p class="fig-caption">Flexible wireless readout platform (BLE SoC) and a wavelet-fusion deep learning pipeline for multimodal signal classification.</p>
-      </div>
-      <div class="text-col">
-        <span class="research-tag">System Architecture</span>
-        <h3>Wireless Readout &amp; AI Classification Pipeline</h3>
-        <p class="research-sub">Sensor → Firmware/BLE → Server → Machine Learning</p>
-        <div class="research-block">
-          <h4>Research Significance</h4>
-          <ul>
-            <li>후처리 알고리즘에 의존하지 않고 센서 입력 단계에서 modality 간 간섭 최소화</li>
-            <li>Hardware – Sensor – AI를 통합한 멀티모달 인지 시스템 구현</li>
-          </ul>
-        </div>
-        <div class="research-block">
-          <h4>Pipeline</h4>
-          <ul>
-            <li>Decoupling sensor → 코인셀 배터리 기반 flexible wireless platform으로 신호 전송</li>
-            <li>VGA → ADC → Microcontroller → BLE radio → 모바일 UI → 서버 데이터베이스 저장</li>
-            <li>Wavelet 변환 후 fusion module과 depthwise conv 기반 네트워크로 분류</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- Research 2 -->
-    <div class="research-item">
-      <div class="fig-col">
-        <img src="assets/img/fig-wearable.jpg" alt="Multimodal wearable biosensing device for Parkinson's disease and dysphagia monitoring">
-        <p class="fig-caption">Miniaturized wearable devices (6.3–6.7&nbsp;g) integrating EMG, IMU, microphone, and vibration sensors with BLE connectivity.</p>
-      </div>
-      <div class="text-col">
-        <span class="research-tag">Wearable · Digital Healthcare</span>
-        <h3>Multimodal Wearable Systems for Digital Healthcare</h3>
-        <p class="research-sub">Multimodal Biosensing, Wearable System, and AI-based Clinical Assessment</p>
-
-        <div class="research-block">
-          <h4>Research Objective</h4>
-          <ul>
-            <li>제한적인 임상 평가만으로 파악하기 어려운 파킨슨병·삼킴장애의 증상 변화를 지속적·정량적으로 모니터링</li>
-            <li>멀티모달 생체·운동 신호와 AI를 결합한 디지털 헬스케어 시스템 개발</li>
-          </ul>
-        </div>
-
-        <div class="research-block">
-          <h4>Research Approach</h4>
-          <ul>
-            <li>소형화된 멀티센서 디바이스를 이용한 질환별 멀티모달 신호 수집</li>
-            <li>Parkinson's Disease: IMU, EMG, MMG &nbsp;/&nbsp; Dysphagia: Microphone, Vibration Sensor</li>
-            <li>신호 전처리·Feature Extraction 및 AI 기반 환자 상태 분석</li>
-          </ul>
-        </div>
-
-        <div class="research-block">
-          <h4>My Role</h4>
-          <ul>
-            <li>삼킴장애: 마이크·진동 센서의 발성·기침 데이터 수집 펌웨어와 iOS 앱 개발, BLE 제어 명령·로그로 게인·샘플링 설정의 장치 적용 상태 점검</li>
-            <li>파킨슨병: EMG·MMG·6축 IMU 기반 무선 측정 시스템의 PCB 수정, 펌웨어, 수집 앱, 신호처리·분석 및 모델 개발</li>
-            <li>두 병원 공동연구의 IRB 연구계획서 작성, 병원 연구진과 측정·데이터 수집 사항 협의</li>
-          </ul>
-        </div>
-
-        <div class="research-block">
-          <h4>Dysphagia: Data Quality &amp; Results</h4>
-          <ul>
-            <li>원자료와 레이블을 대조해 검사 미실시 방문을 정상군에서 제외하고, 같은 환자가 학습과 평가에 함께 포함되지 않도록 검증 기준 정비 (환자 단위 분리)</li>
-            <li>같은 녹음의 조용한 구간을 기준으로 발성을 비교하는 지표를 개발해, 무증상 흡인 대 나머지 전체 구분에서 동일한 모델·평가 조건 기준 AUROC 0.73 → 0.88</li>
-          </ul>
-        </div>
-
-        <div class="stat-row">
-          <div class="stat-box">
-            <div class="num">AUROC 0.73 → 0.88</div>
-            <div class="label">무증상 흡인 vs 나머지 (동일 모델·평가 조건)</div>
-          </div>
-          <div class="stat-box">
-            <div class="num">AUROC 0.58</div>
-            <div class="label">성대마비 정보만 쓴 대조 모델</div>
-          </div>
-        </div>
-
-        <div class="research-block" style="margin-top:16px;">
-          <h4>Limitations &amp; Next Steps</h4>
-          <ul>
-            <li>대조 모델 결과가 있어도 교란요인이 제거되었다고 단정하지 않음</li>
-            <li>독립 환자 검증, 그리고 흡인 환자 내 무증상 흡인 구분은 후속 과제</li>
-          </ul>
-        </div>
-
-        <p class="status-note">성균관대 유연전자소재연구실·삼성서울병원 공동연구 진행 중 · 파킨슨병 데이터 수집 및 분석·모델 개발 진행 중</p>
-      </div>
-    </div>
-
-    <!-- Research 3 -->
-    <div class="research-item stacked">
-      <div class="fig-col">
-        <img src="assets/img/fig-semicon-1.jpg" alt="AI-driven semiconductor process optimization pipeline from SEM imaging to inverse design">
-        <p class="fig-caption">Forward regression model (UV dose, etch time → fill factor, line width) and AI-based inverse process design with experimental validation.</p>
-      </div>
-      <div class="text-col">
-        <span class="research-tag">Semiconductor · AI Optimization</span>
-        <h3>AI-driven Semiconductor Process Optimization</h3>
-        <p class="research-sub">Process Modeling, Inverse Prediction, and AI-based Optimization</p>
-
-        <div class="research-block">
-          <h4>Research Objective</h4>
-          <ul>
-            <li>UV dose와 Cr wet etching time에 따른 Fill Factor(FF)·Average Line Width(LW) 예측</li>
-            <li>목표로부터 적합한 공정조건을 역으로 도출하는 AI-based inverse process design</li>
-            <li>반복적인 trial-and-error를 줄이는 data-driven process optimization framework 구축</li>
-          </ul>
-        </div>
-
-        <div class="research-block">
-          <h4>Dataset &amp; Qualification</h4>
-          <ul>
-            <li>15개 공정조건에서 총 225개 실험 데이터 확보</li>
-            <li>SEM image를 ImageJ로 분석하여 패턴 면적 및 총 길이 측정 후 FF·LW 정량화</li>
-          </ul>
-        </div>
-
-        <div class="research-block">
-          <h4>My Contribution</h4>
-          <ul>
-            <li>15개 공정조건의 225개 측정 데이터로 FF·LW를 예측하는 Python 분석 코드와 예측 구조 설계</li>
-            <li>전체 island 면적을 먼저 예측하고 FF로 환산하는 구조 적용: 동일한 RBF 커널 릿지 회귀 조건에서 FF MAE 3.35 → 2.89 %p (약 14% 감소)</li>
-            <li>Kernel Ridge, Random Forest, SVR, XGBoost 비교 및 공정조건 단위 LOCO validation</li>
-            <li>Target FF/LW 기반 inverse process search 알고리즘 구현</li>
-            <li>신규 조건 시편 제작은 하드웨어 팀이 담당하고, 예측값–실측값 검증은 공동 수행</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- Research 3 results -->
-    <div class="research-item">
-      <div class="fig-col">
-        <img src="assets/img/fig-semicon-2.jpg" alt="Model performance comparison and experimental validation results across six new process conditions">
-        <p class="fig-caption">Kernel Ridge regression selected as the final model; six new process conditions (C1–C6) fabricated by the hardware team and jointly validated against targets.</p>
-      </div>
-      <div class="text-col">
-        <span class="research-tag">Validation Results</span>
-        <h3>Model Performance &amp; Experimental Validation</h3>
-        <p class="research-sub">Forward model 기반 inverse search + experimental validation</p>
-
-        <div class="stat-row">
-          <div class="stat-box">
-            <div class="num">R² 0.718</div>
-            <div class="label">FF · MAE 2.89 %p</div>
-          </div>
-          <div class="stat-box">
-            <div class="num">R² 0.906</div>
-            <div class="label">LW · MAE 140.31 nm</div>
-          </div>
-          <div class="stat-box">
-            <div class="num">1–3%</div>
-            <div class="label">신규 공정조건 6개 실측 상대오차</div>
-          </div>
-        </div>
-
-        <div class="research-block" style="margin-top:18px;">
-          <h4>Model Performance</h4>
-          <ul>
-            <li>최종 모델로 Kernel Ridge 선정, LOCO validation으로 미학습 공정조건에 대한 일반화 성능 검증</li>
-            <li>FF: MAE 2.89 %p, R² = 0.718 &nbsp;/&nbsp; LW: MAE 140.31 nm, R² = 0.906</li>
-          </ul>
-        </div>
-
-        <div class="research-block">
-          <h4>Experimental Validation</h4>
-          <ul>
-            <li>Inverse prediction으로 도출한 6개 신규 공정조건: 시편은 하드웨어 팀이 제작하고, 예측값과 실측값 비교는 공동 검증</li>
-            <li>FF: MAE 0.45 %p / 평균 상대오차 1.00% &nbsp;/&nbsp; LW: MAE 39.21 nm / 평균 상대오차 2.83%</li>
-            <li>목표 형상을 실제 공정에서 평균 1–3% 수준의 상대오차로 구현</li>
-          </ul>
-        </div>
-
-        <div class="research-block">
-          <h4>Outcome</h4>
-          <ul>
-            <li>Forward prediction부터 inverse condition recommendation, experimental validation까지 이어지는 end-to-end 공정 최적화 framework 구축</li>
-            <li>AI 기반 공정조건 제안의 실제 공정 적용 가능성 검증</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="publications">
-  <div class="container">
-    <div class="section-head">
-      <div class="section-num">Publications</div>
-      <h2>Papers &amp; Manuscripts</h2>
-      <p class="sub">논문 2편(Science Advances in press, ACS Applied Optical Materials)과 특허 출원 내역입니다.</p>
-    </div>
-    <div class="pub-list">
-      <div class="pub-entry">
-        <span class="pub-status status-accepted">In Press</span>
-        <h3>Hardware-encoded modality separation for multimodal sensing and artificial perception</h3>
-        <p class="pub-authors">Wooseok Kim<sup>†</sup>, Bosung Kim<sup>†</sup>, <strong>Dae Han Kim<sup>†</sup></strong>, Pei Liu<sup>†</sup>, Doyoung Kim, Hee Kyu Lee, Sang Uk Park, Janghoon Joo, Byeong Woon Lee, Se Gi Lee, Bogeun Kim, Jaejun Lim, Changsoon Choi, Jong-Woong Kim, Geumbee Lee, Jae-Young Yoo, Sejin Kim, Joohoon Kang, Raudel Avila<sup>*</sup>, Jong Uk Kim<sup>*</sup>, Sang Min Won<sup>*</sup></p>
-        <p class="pub-note"><sup>†</sup> Equal contribution &nbsp;·&nbsp; <sup>*</sup> Corresponding author</p>
-        <p class="pub-meta">Science Advances &nbsp;·&nbsp; 2026 &nbsp;·&nbsp; In press</p>
-        <p class="pub-desc">스트레인·굽힘·온도 자극을 센서 수준에서 분리하는 멀티모달 센싱 연구입니다. <strong>담당 기여</strong>: 펌웨어·BLE·모바일 앱, 데이터 처리·모델 평가, 실시간 시스템 시연.</p>
-      </div>
-      <div class="pub-entry">
-        <span class="pub-status status-accepted">Published</span>
-        <h3>Materials and Systems for Closed-Loop Optical Actuation with Integrated Sensing Pathways</h3>
-        <p class="pub-authors">Janghoon Joo, Wooseok Kim, <strong>Dae Han Kim</strong>, Geumbee Lee, Jae-Young Yoo, Sang Min Won</p>
-        <p class="pub-meta">ACS Applied Optical Materials &nbsp;·&nbsp; 2026, 4 (1): 1–12 &nbsp;·&nbsp; <a href="https://doi.org/10.1021/acsaom.5c00540" target="_blank" rel="noopener">doi.org/10.1021/acsaom.5c00540</a></p>
-      </div>
-    </div>
-    <div class="patent-note">
-      <h3>Patents</h3>
-      <div class="honor-entry">
-        <div class="title">Temperature Sensing Compensation Hardware and Algorithm for Prosthetics and Robotics</div>
-        <div class="meta">2025 · Korean Patent Application Filed</div>
-      </div>
-      <div class="honor-entry">
-        <div class="title">Precision Nano-Thin-Film Semiconductor Sensor for Decoupling Bending, Pressure, Temperature, and Stretching in Prosthetic and Soft Robotic Control</div>
-        <div class="meta">2025 · Korean &amp; International Patent Application Filed</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="honors" class="alt">
-  <div class="container">
-    <div class="section-head">
-      <div class="section-num">Recognition</div>
-      <h2>Awards &amp; Scholarship</h2>
-    </div>
-    <div class="honors-grid">
-      <div class="honors-col">
-        <h3>Awards</h3>
-        <div class="honor-entry">
-          <div class="title">Academic Excellence Award</div>
-          <div class="meta">SKT AI-Based New Service Planning (2023) · SK Telecom</div>
-        </div>
-        <div class="honor-entry">
-          <div class="title">Outstanding Paper Award</div>
-          <div class="meta">Undergraduate Student Paper Competition (2023) · Korean Institute of Information Technology (KIIT)</div>
-        </div>
-        <div class="honor-entry">
-          <div class="title">4th Place</div>
-          <div class="meta">E-commerce Customer Segmentation Analysis Competition (2024) · Dacon</div>
-        </div>
-      </div>
-      <div class="honors-col">
-        <h3>Scholarship</h3>
-        <div class="honor-entry">
-          <div class="title">Shim San Foundation Scholarship</div>
-          <div class="meta">2026</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="container">
-    <div class="contact-box">
-      <h2>Get in Touch</h2>
-      <p>연구 협업, 채용, 또는 질문이 있으시면 아래 링크를 통해 편하게 연락 주세요.</p>
-      <div class="contact-links">
-        <a href="mailto:daehan1097@gmail.com">Email</a>
-        <a href="https://github.com/FabioCannavaro" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/dae-han-kim-254b32267/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    &copy; <span id="year"></span> Daehan Kim · Department of AI Systems Engineering, Sungkyunkwan University
   </div>
 </footer>
-
-<script src="script.js"></script>
+<dialog aria-label="연구 그림 확대 보기">
+  <div class="tools"><button type="button" id="scale">확대&nbsp; +</button><button type="button" id="close">닫기&nbsp; ×</button></div>
+  <div class="viewer" tabindex="0" role="region" aria-label="확대 이미지"><img alt=""></div>
+</dialog>
 </body>
 </html>

@@ -1,6 +1,8 @@
-# Daehan Kim — Research Portfolio
+# Dae Han Kim — Research Portfolio
 
 정적 HTML/CSS/JS로 만든 개인 연구 포트폴리오 사이트입니다. 빌드 과정 없이 그대로 GitHub Pages에 올릴 수 있습니다.
+
+공개 주소는 [fabiocannavaro.github.io](https://fabiocannavaro.github.io/)입니다. 현재 저장소는 `main` 브랜치에 반영하면 GitHub Pages가 자동으로 배포합니다.
 
 ## 구조
 
@@ -8,7 +10,7 @@
 portfolio-site/
 ├── index.html                 메인 페이지 (전체 콘텐츠)
 ├── style.css                  스타일 (색상/폰트는 :root 변수로 관리)
-├── script.js                  모바일 메뉴 토글 등 간단한 JS
+├── script.js                  그림 확대 및 현재 섹션 표시
 ├── assets/
 │   └── img/
 │       ├── profile.jpg
@@ -57,6 +59,6 @@ git push -u origin main
 
 ## 커스터마이징 팁
 
-- **색상**: `style.css` 최상단 `:root { ... }`의 `--navy`, `--accent` 값만 바꾸면 전체 톤이 바뀝니다.
-- **논문 추가**: `research-item` 블록을 복사해 새 프로젝트나 출판 논문을 추가할 수 있습니다.
+- **색상**: `style.css` 최상단 `:root { ... }`의 `--ink`, `--jade` 값만 바꾸면 전체 톤이 바뀝니다.
+- **연구와 논문 추가**: 프로젝트는 `article.project`, 논문은 `article.paper`를 복사하고 프로젝트의 `id`를 고유하게 지정합니다.
 - **사진 교체**: `assets/img/profile.jpg`를 같은 파일명으로 덮어쓰면 됩니다.
